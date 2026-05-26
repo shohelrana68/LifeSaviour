@@ -1,0 +1,690 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donor Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#070707;
+            color:white;
+        }
+
+        .sidebar{
+
+            width:280px;
+            height:100vh;
+
+            position:fixed;
+
+            background:#0f0f0f;
+
+            padding:40px 25px;
+
+            border-right:1px solid rgba(255,255,255,0.08);
+
+        }
+
+        .logo{
+
+            font-size:35px;
+            font-weight:700;
+            color:#ff3131;
+
+            margin-bottom:60px;
+
+        }
+
+        .menu a{
+
+            display:block;
+
+            padding:16px 20px;
+
+            margin-bottom:15px;
+
+            border-radius:15px;
+
+            color:white;
+
+            text-decoration:none;
+
+            transition:0.3s;
+
+            background:rgba(255,255,255,0.03);
+
+        }
+
+        .menu a:hover{
+
+            background:#ff3131;
+
+            transform:translateX(5px);
+
+        }
+
+        .main-content{
+
+            margin-left:280px;
+
+            padding:50px;
+
+        }
+
+        .topbar{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-bottom:40px;
+
+        }
+
+        .topbar h1{
+
+            font-size:40px;
+            font-weight:700;
+
+        }
+
+        .topbar span{
+
+            color:#ff3131;
+
+        }
+
+        .profile-box{
+
+            background:rgba(255,255,255,0.04);
+
+            padding:15px 25px;
+
+            border-radius:15px;
+
+        }
+
+        .stats{
+
+            margin-top:40px;
+
+        }
+
+        .stat-card{
+
+            background:rgba(255,255,255,0.04);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:25px;
+
+            padding:35px;
+
+            transition:0.4s;
+
+            height:100%;
+
+        }
+
+        .stat-card:hover{
+
+            transform:translateY(-8px);
+
+            border-color:#ff3131;
+
+        }
+
+        .stat-card i{
+
+            font-size:45px;
+
+            color:#ff3131;
+
+            margin-bottom:20px;
+
+        }
+
+        .stat-card h2{
+
+            font-size:40px;
+
+            font-weight:700;
+
+        }
+
+        .stat-card p{
+
+            color:#c9c9c9;
+
+            margin-top:10px;
+
+        }
+
+        .profile-section{
+
+            margin-top:50px;
+
+        }
+
+        .profile-card{
+
+            background:rgba(255,255,255,0.04);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:25px;
+
+            padding:40px;
+
+        }
+
+        .profile-card h3{
+
+            margin-bottom:30px;
+
+            color:#ff3131;
+
+        }
+
+        .info{
+
+            margin-bottom:20px;
+        }
+
+        .info strong{
+
+            color:#ff3131;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            LifeSaviour
+
+        </div>
+
+
+        <div class="menu">
+
+            <a href="#">
+
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+
+            </a>
+
+
+            <a href="/">
+
+                <i class="bi bi-house-fill"></i>
+                Homepage
+
+            </a>
+
+
+          
+
+
+            <a href="/compatibility/">
+
+                <i class="bi bi-heart-pulse-fill"></i>
+                Compatibility
+
+            </a>
+
+
+            
+            <a href="/donor-logout/">
+
+    <i class="bi bi-box-arrow-right"></i>
+
+    Logout
+
+</a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>
+
+                Welcome,
+                <span>
+                    {{ donor.user.first_name }}
+                </span>
+
+            </h1>
+
+
+            <div class="profile-box">
+
+                Verified Donor ✅
+
+            </div>
+
+        </div>
+        <div class="profile-card mt-4">
+
+    <h3 style="color:#ff3131;"
+    class="mb-4">
+
+        🚨 Emergency Matches
+
+    </h3>
+
+
+    {% if matching_requests %}
+
+        <div class="row">
+
+            {% for request in matching_requests %}
+
+            <div class="col-lg-6 mb-4">
+
+                <div class="dashboard-card p-4"
+                style="border:1px solid #ff3131;">
+
+                    <h4 style="color:#ff3131;">
+
+                        {{ request.blood_group }}
+                        Blood Needed
+
+                    </h4>
+
+                    <hr>
+
+
+                    <p>
+
+                        👤 Patient :
+                        {{ request.patient_name }}
+
+                    </p>
+
+
+                    <p>
+
+                        🏥 Hospital :
+                        {{ request.hospital_name }}
+
+                    </p>
+
+
+                    <p>
+
+                        📍 District :
+                        {{ request.district }}
+
+                    </p>
+
+
+                    <p>
+
+                        ⚠️ Urgency :
+                        {{ request.urgency }}
+
+                    </p>
+
+
+                    <div class="mt-4 d-flex gap-3">
+
+                        <a href="tel:{{ request.contact_number }}"
+                        class="btn btn-danger">
+
+                            📞 Call Patient
+
+                        </a>
+
+
+                        <button
+                        class="btn btn-outline-light">
+
+                            <a href="tel:{{ request.contact_number }}"
+class="btn btn-outline-light">
+
+    ✅ I Will Donate
+
+</a>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-success">
+
+            No matching emergency requests found.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+
+        <!-- Stats -->
+
+        <div class="row stats g-4">
+
+            <div class="col-lg-4">
+
+                <div class="stat-card">
+
+                    <i class="bi bi-droplet-half"></i>
+
+                    <h2>
+                        {{ donor.blood_group }}
+                    </h2>
+
+                    <p>
+                        Your Blood Group
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <div class="stat-card">
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                    <h2>
+                        {{ donor.district }}
+                    </h2>
+
+                    <p>
+                        Your District
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <div class="stat-card">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h2>
+                       {{ donor.status }}
+                    </h2>
+
+                    <p>
+                        Donor Status
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+       <!-- Profile Section -->
+
+<div class="profile-section">
+
+    <div class="profile-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h3 style="color:#ff3131;">
+
+                🩸 Donor Information
+
+            </h3>
+
+
+            <span class="badge bg-success p-2">
+
+                ✅ Verified Donor
+
+            </span>
+
+        </div>
+
+
+
+        <div class="text-center mb-4">
+
+            <i class="bi bi-person-circle"
+            style="font-size:90px;color:#ff3131;"></i>
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Full Name:</strong>
+
+            {{ donor.user.first_name }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Email:</strong>
+
+            {{ donor.user.email }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Phone:</strong>
+
+            {{ donor.phone }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Blood Group:</strong>
+
+            <span class="badge bg-danger">
+
+                {{ donor.blood_group }}
+
+            </span>
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>District:</strong>
+
+            {{ donor.district }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Donation Type:</strong>
+
+            {{ donor.donation_type }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Status:</strong>
+
+            {% if donor.is_available %}
+
+                <span class="badge bg-success">
+
+                    🟢 Available
+
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-danger">
+
+                    🔴 Unavailable
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Last Donation:</strong>
+
+            {{ donor.last_donation_date }}
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Eligible Again After:</strong>
+
+            90 Days
+
+        </div>
+
+
+
+        <div class="info">
+
+            <strong>Total Donations:</strong>
+
+            {{ total_donations }}
+
+        </div>
+
+
+
+       <div class="mt-4">
+
+    <a href="/toggle-availability/"
+    class="btn btn-danger">
+
+        Toggle Availability
+
+    </a>
+
+</div>
+
+    </div>
+
+</div>
+    </div>
+    
+
+<!-- Smart Notifications -->
+
+<div style="max-width:700px;margin:40px auto;">
+
+    <div class="profile-card">
+
+        <h3 style="color:#ff3131;"
+        class="mb-4">
+
+            🔔 Smart Notifications
+
+        </h3>
+
+        <div class="alert alert-danger">
+
+            🚨 New {{ latest_request.blood_group }}
+emergency request in
+{{ latest_request.district }}
+
+        </div>
+
+        <div class="alert alert-warning">
+
+            🩸 Your donor availability is currently active.
+
+        </div>
+
+        <div class="alert alert-success">
+
+            ✅ Your donor account is verified successfully.
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+
+</html>

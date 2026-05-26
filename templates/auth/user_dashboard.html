@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+
+            background:#070707;
+
+            color:white;
+
+            font-family:'Poppins', sans-serif;
+
+        }
+
+        .sidebar{
+
+            width:280px;
+
+            height:100vh;
+
+            position:fixed;
+
+            background:#0f0f0f;
+
+            padding:40px 25px;
+
+            border-right:1px solid rgba(255,255,255,0.08);
+
+        }
+
+        .logo{
+
+            font-size:35px;
+
+            font-weight:700;
+
+            color:#ff3131;
+
+            margin-bottom:60px;
+
+        }
+
+        .menu a{
+
+            display:block;
+
+            padding:16px 20px;
+
+            margin-bottom:15px;
+
+            border-radius:15px;
+
+            color:white;
+
+            text-decoration:none;
+
+            background:rgba(255,255,255,0.03);
+
+            transition:0.3s;
+
+        }
+
+        .menu a:hover{
+
+            background:#ff3131;
+
+            transform:translateX(5px);
+
+        }
+
+        .main-content{
+
+            margin-left:280px;
+
+            padding:50px;
+
+        }
+
+        .welcome-box{
+
+            text-align:center;
+
+            margin-bottom:50px;
+
+        }
+
+        .welcome-box h1{
+
+            font-size:50px;
+
+            font-weight:700;
+
+        }
+
+        .welcome-box span{
+
+            color:#ff3131;
+
+        }
+
+        .dashboard-card{
+
+            background:rgba(255,255,255,0.04);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:25px;
+
+            padding:35px;
+
+            transition:0.4s;
+
+        }
+
+        .dashboard-card:hover{
+
+            transform:translateY(-8px);
+
+            border-color:#ff3131;
+
+        }
+
+        .dashboard-card h1{
+
+            font-size:50px;
+
+            font-weight:700;
+
+            color:#ff3131;
+
+        }
+
+        .stats-btn{
+
+            margin-top:20px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            LifeSaviour
+
+        </div>
+
+
+        <div class="menu">
+
+            <a href="/">
+
+                <i class="bi bi-house-fill"></i>
+
+                Homepage
+
+            </a>
+
+
+            <a href="/blood-request/">
+
+                <i class="bi bi-droplet-fill"></i>
+
+                Request Blood
+
+            </a>
+
+
+            <a href="/plasma/">
+
+                <i class="bi bi-heart-pulse-fill"></i>
+
+                Plasma Support
+
+            </a>
+
+
+            <a href="/hospitals/">
+
+                <i class="bi bi-hospital-fill"></i>
+
+                Hospitals
+
+            </a>
+
+
+            <a href="/compatibility/">
+
+                <i class="bi bi-shield-check"></i>
+
+                Compatibility
+
+            </a>
+
+
+            <a href="/donor-logout/">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+
+
+        <!-- Welcome -->
+
+        <div class="welcome-box">
+
+            <h1>
+
+                Welcome,
+                <span>
+
+                    {{ request.user.first_name }}
+
+                </span>
+
+                👋
+
+            </h1>
+
+        </div>
+<div class="dashboard-card mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-2 text-center">
+
+            <i class="bi bi-person-circle"
+            style="font-size:90px;color:#ff3131;"></i>
+
+        </div>
+
+
+        <div class="col-lg-10">
+
+            <h2>
+
+                {{ request.user.first_name }}
+
+            </h2>
+
+            <p>
+
+                📧 {{ request.user.email }}
+
+            </p>
+
+            <p>
+
+                🟢 Emergency Access Enabled
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+        <!-- Stats -->
+
+        <div class="row g-4 mb-5">
+
+
+
+            <div class="col-lg-4">
+
+                <div class="dashboard-card text-center">
+
+                    <h1>
+
+                        {{ total_donors }}
+
+                    </h1>
+
+                    <p>
+
+                        Verified Donors
+
+                    </p>
+
+                   <a href="/available-donors/"
+class="btn btn-danger stats-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <div class="col-lg-4">
+
+                <div class="dashboard-card text-center">
+
+                    <h1>
+
+                        {{ total_plasma }}
+
+                    </h1>
+
+                    <p>
+
+                        Plasma Donors
+
+                    </p>
+
+                    <a href="/plasma/"
+                    class="btn btn-danger stats-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+
+
+            <div class="col-lg-4">
+
+                <div class="dashboard-card text-center">
+
+                    <h1>
+
+                        {{ total_requests }}
+
+                    </h1>
+
+                    <p>
+
+                        Emergency Requests
+
+                    </p>
+
+                    <a href="/blood-request/"
+                    class="btn btn-danger stats-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <!-- Live Blood Availability -->
+
+        <div class="dashboard-card">
+
+    <h2 class="mb-4">
+
+        Live Blood Availability
+
+    </h2>
+
+    <form method="GET">
+
+        <div class="row">
+
+            <div class="col-md-5 mb-3">
+
+                <select
+                    name="blood_group"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">
+                        Select Blood Group
+                    </option>
+
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-5 mb-3">
+
+                <input
+                    type="text"
+                    name="district"
+                    class="form-control"
+                    placeholder="Enter District"
+                    required
+                >
+
+            </div>
+
+
+            <div class="col-md-2 mb-3">
+
+                <button
+                    type="submit"
+                    class="btn btn-danger w-100"
+                >
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+
+    {% if blood_results %}
+
+        <div class="table-responsive mt-4">
+
+            <div class="row mt-4">
+
+    {% for blood in blood_results %}
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="dashboard-card">
+
+            <h4>
+
+                🏥 {{ blood.hospital_name }}
+
+            </h4>
+
+            <hr>
+
+            <p>
+
+                🩸 Blood Group :
+                {{ blood.blood_group }}
+
+            </p>
+
+            <p>
+
+                📍 District :
+                {{ blood.district }}
+
+            </p>
+
+            <p>
+
+                🧪 Available Bags :
+                {{ blood.available_bags }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+        </div>
+        {% else %}
+
+    <div class="alert alert-danger mt-4">
+
+        No Blood Available
+        In This District.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<<div class="dashboard-card mb-5">
+
+    <h3 class="mb-4">
+
+        🔔 Notifications
+
+    </h3>
+
+
+    {% if latest_request %}
+
+    <div class="alert alert-danger">
+
+        🚨 New Emergency Request Added
+
+        <hr>
+
+        👤 Patient :
+        {{ latest_request.patient_name }}
+
+        <br>
+
+        🩸 Blood :
+        {{ latest_request.blood_group }}
+
+        <br>
+
+        📍 District :
+        {{ latest_request.district }}
+
+    </div>
+
+    {% endif %}
+
+
+
+    <div class="alert alert-warning">
+
+        Plasma donor verification system active.
+
+    </div>
+
+
+
+    <div class="alert alert-success">
+
+        Live blood availability connected successfully.
+
+    </div>
+
+</div>
+<div class="mt-5">
+
+    <h3 class="mb-4">
+
+        🚨 Emergency Numbers
+
+    </h3>
+
+    <p>
+
+        🚑 Ambulance :
+        999
+
+    </p>
+
+    <p>
+
+        🚒 Fire Service :
+        999
+
+    </p>
+
+    <p>
+
+        👮 Police :
+        999
+
+    </p>
+
+</div>
+
+</div>
+
+
+
+
+      
+
+</body>
+
+</html>
